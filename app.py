@@ -26,6 +26,7 @@ BG = "#15191f"
 PANEL = "#dce6ef"
 TEXT = "#24384d"
 APP_NAME = "AQUILINE Image Viewer"
+APP_VERSION = "1.0.2"
 GITHUB_URL = "https://github.com/sawamura76/AQUILINE-Image-Viewer"
 
 
@@ -1284,7 +1285,7 @@ class Viewer(tk.Tk):
         ttk.Button(content, text="Close", command=window.destroy).grid(row=len(PILL_SETTINGS)+1, column=2, sticky="e")
         ttk.Separator(content).grid(row=len(PILL_SETTINGS)+2, column=0, columnspan=3,
                                     sticky="ew", pady=(16, 10))
-        ttk.Label(content, text="Created by Brian Westgate").grid(
+        ttk.Label(content, text=f"Created by Brian Westgate · Version {APP_VERSION}").grid(
             row=len(PILL_SETTINGS)+3, column=0, columnspan=2, sticky="w")
         self.github_link = ttk.Label(content, text="GitHub", cursor="hand2", takefocus=True,
                                      font=("Segoe UI", 9, "underline"))
