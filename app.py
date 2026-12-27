@@ -6,6 +6,7 @@ import sys
 import tempfile
 import threading
 import time
+import webbrowser
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
@@ -25,6 +26,7 @@ BG = "#15191f"
 PANEL = "#dce6ef"
 TEXT = "#24384d"
 APP_NAME = "AQUILINE Image Viewer"
+GITHUB_URL = "https://github.com/sawamura76/AQUILINE-Image-Viewer"
 
 
 SETTINGS = (Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Image Viewer" / "settings.json"
@@ -1280,6 +1282,15 @@ class Viewer(tk.Tk):
         ttk.Label(content, text="Changes preview immediately and save automatically.").grid(
             row=len(PILL_SETTINGS), column=0, columnspan=3, sticky="w", pady=(6, 12))
         ttk.Button(content, text="Close", command=window.destroy).grid(row=len(PILL_SETTINGS)+1, column=2, sticky="e")
+        ttk.Separator(content).grid(row=len(PILL_SETTINGS)+2, column=0, columnspan=3,
+                                    sticky="ew", pady=(16, 10))
+        ttk.Label(content, text="Created by Brian Westgate").grid(
+            row=len(PILL_SETTINGS)+3, column=0, columnspan=2, sticky="w")
+        self.github_link = ttk.Label(content, text="GitHub", cursor="hand2", takefocus=True,
+                                     font=("Segoe UI", 9, "underline"))
+        self.github_link.grid(row=len(PILL_SETTINGS)+3, column=2, sticky="e")
+        self.github_link.bind("<Button-1>", lambda _: webbrowser.open(GITHUB_URL))
+        self.github_link.bind("<Return>", lambda _: webbrowser.open(GITHUB_URL))
         self.apply_theme()
         self.show_navigation()
 
